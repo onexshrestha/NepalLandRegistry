@@ -1,6 +1,0 @@
-@LandRegistryApi_HostAddress = http://localhost:5124
-
-GET {{LandRegistryApi_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
