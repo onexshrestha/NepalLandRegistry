@@ -1,0 +1,41 @@
+﻿@model LandMapping.Models.CurrentArea
+
+@{
+    ViewData["Title"] = "Current Area Details";
+}
+
+<div class="container mt-4">
+
+    <h2>Current Area Details</h2>
+
+    <div class="card mt-3">
+        <div class="card-body">
+
+            <h4>@Model.Municipality</h4>
+
+            <hr />
+
+            <dl class="row">
+
+                <dt class="col-sm-4">Province</dt>
+                <dd class="col-sm-8">@Model.Province</dd>
+
+                <dt class="col-sm-4">District</dt>
+                <dd class="col-sm-8">@Model.District</dd>
+
+                <dt class="col-sm-4">Municipality</dt>
+                <dd class="col-sm-8">@Model.Municipality</dd>
+
+                <dt class="col-sm-4">Ward Number</dt>
+                <dd class="col-sm-8">@Model.WardNumber</dd>
+
+            </dl>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Back to Current Areas
+            </a>
+
+        </div>
+    </div>
+
+</div>

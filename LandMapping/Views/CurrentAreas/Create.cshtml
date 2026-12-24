@@ -1,0 +1,54 @@
+﻿@model LandMapping.Models.CurrentArea
+
+@{
+    ViewData["Title"] = "Add Current Area";
+}
+
+<div class="container mt-4">
+
+    <h2>Add Current Administrative Area</h2>
+
+    <form asp-action="Create" method="post">
+
+        <div class="mb-3">
+            <label asp-for="Province" class="form-label"></label>
+            <input asp-for="Province" class="form-control" />
+            <span asp-validation-for="Province"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="District" class="form-label"></label>
+            <input asp-for="District" class="form-control" />
+            <span asp-validation-for="District"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Municipality" class="form-label"></label>
+            <input asp-for="Municipality" class="form-control" />
+            <span asp-validation-for="Municipality"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="WardNumber" class="form-label"></label>
+            <input asp-for="WardNumber"
+                   type="number"
+                   min="1"
+                   class="form-control" />
+            <span asp-validation-for="WardNumber"
+                  class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Save Current Area
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>

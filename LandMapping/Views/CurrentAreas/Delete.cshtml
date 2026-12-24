@@ -1,0 +1,45 @@
+﻿@model LandMapping.Models.CurrentArea
+
+@{
+    ViewData["Title"] = "Delete Current Area";
+}
+
+<div class="container mt-4">
+
+    <h2>Delete Current Administrative Area</h2>
+
+    <div class="alert alert-danger mt-3">
+        Are you sure you want to delete this current area?
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+
+            <h4>@Model.Municipality</h4>
+
+            <p><strong>Province:</strong> @Model.Province</p>
+
+            <p><strong>District:</strong> @Model.District</p>
+
+            <p><strong>Municipality:</strong> @Model.Municipality</p>
+
+            <p><strong>Ward Number:</strong> @Model.WardNumber</p>
+
+            <form asp-action="Delete" method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <button type="submit" class="btn btn-danger">
+                    Confirm Delete
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

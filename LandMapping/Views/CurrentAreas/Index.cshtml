@@ -1,0 +1,86 @@
+﻿@model IEnumerable<LandMapping.Models.CurrentArea>
+
+@{
+    ViewData["Title"] = "Current Areas";
+}
+
+<div class="container mt-4">
+
+    <h2>Current Administrative Areas</h2>
+
+    <a asp-action="Create"
+       class="btn btn-success mb-3">
+        + Add Current Area
+    </a>
+
+    <form asp-action="Index" method="get" class="mb-3">
+
+        <div class="input-group">
+
+            <input type="text"
+                   name="searchString"
+                   value="@ViewData["CurrentFilter"]"
+                   class="form-control"
+                   placeholder="Search province, district or municipality..." />
+
+            <button type="submit" class="btn btn-primary">
+                Search
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Clear
+            </a>
+
+        </div>
+
+    </form>
+
+    <table class="table table-bordered table-striped">
+
+        <thead>
+            <tr>
+                <th>Province</th>
+                <th>District</th>
+                <th>Municipality</th>
+                <th>Ward Number</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var area in Model)
+            {
+                <tr>
+                    <td>@area.Province</td>
+                    <td>@area.District</td>
+                    <td>@area.Municipality</td>
+                    <td>@area.WardNumber</td>
+
+                    <td>
+                        <a asp-action="Details"
+                           asp-route-id="@area.Id"
+                           class="btn btn-sm btn-primary">
+                            Details
+                        </a>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@area.Id"
+                           class="btn btn-sm btn-warning">
+                            Edit
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@area.Id"
+                           class="btn btn-sm btn-danger">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

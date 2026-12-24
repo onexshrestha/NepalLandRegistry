@@ -1,0 +1,51 @@
+﻿@model LandMapping.Models.HistoricalArea
+
+@{
+    ViewData["Title"] = "Historical Area Details";
+}
+
+<div class="container mt-4">
+
+    <h2>Historical Area Details</h2>
+
+    <div class="card mt-3">
+        <div class="card-body">
+
+            <h4>@Model.OldAreaName</h4>
+
+            <hr />
+
+            <dl class="row">
+
+                <dt class="col-sm-4">
+                    Historical Area Name
+                </dt>
+                <dd class="col-sm-8">
+                    @Model.OldAreaName
+                </dd>
+
+                <dt class="col-sm-4">
+                    Old Municipality
+                </dt>
+                <dd class="col-sm-8">
+                    @Model.OldMunicipalityName
+                </dd>
+
+                <dt class="col-sm-4">
+                    Description
+                </dt>
+                <dd class="col-sm-8">
+                    @Model.Description
+                </dd>
+
+            </dl>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Back to Historical Areas
+            </a>
+
+        </div>
+    </div>
+
+</div>

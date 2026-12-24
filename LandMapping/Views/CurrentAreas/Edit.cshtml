@@ -1,0 +1,56 @@
+﻿@model LandMapping.Models.CurrentArea
+
+@{
+    ViewData["Title"] = "Edit Current Area";
+}
+
+<div class="container mt-4">
+
+    <h2>Edit Current Administrative Area</h2>
+
+    <form asp-action="Edit" method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3">
+            <label asp-for="Province" class="form-label"></label>
+            <input asp-for="Province" class="form-control" />
+            <span asp-validation-for="Province"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="District" class="form-label"></label>
+            <input asp-for="District" class="form-control" />
+            <span asp-validation-for="District"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Municipality" class="form-label"></label>
+            <input asp-for="Municipality" class="form-control" />
+            <span asp-validation-for="Municipality"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="WardNumber" class="form-label"></label>
+            <input asp-for="WardNumber"
+                   type="number"
+                   min="1"
+                   class="form-control" />
+            <span asp-validation-for="WardNumber"
+                  class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Save Changes
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>

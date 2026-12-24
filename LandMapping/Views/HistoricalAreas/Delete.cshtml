@@ -1,0 +1,49 @@
+﻿@model LandMapping.Models.HistoricalArea
+
+@{
+    ViewData["Title"] = "Delete Historical Area";
+}
+
+<div class="container mt-4">
+
+    <h2>Delete Historical Area</h2>
+
+    <div class="alert alert-danger mt-3">
+        Are you sure you want to delete this historical area?
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+
+            <h4>@Model.OldAreaName</h4>
+
+            <p>
+                <strong>Old Municipality:</strong>
+                @Model.OldMunicipalityName
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                @Model.Description
+            </p>
+
+            <form asp-action="Delete" method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <button type="submit"
+                        class="btn btn-danger">
+                    Confirm Delete
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
