@@ -1,15 +1,23 @@
-﻿@model IEnumerable<LandMapping.Models.HistoricalArea>
+﻿
+@model IEnumerable<LandMapping.Models.HistoricalArea>
 
 @{
-    ViewData["Title"] = "Historical Areas";
+    ViewData["Title"] = "Old Administrative Locations";
 }
 
 <div class="container mt-4">
-    <h2>Historical Areas</h2>
+
+    <h2>Old Administrative Locations</h2>
+
+    <p>
+        Manage historical district, municipality and ward information
+        recorded in old land registration documents.
+    </p>
+
     <a asp-action="Create" class="btn btn-success mb-3">
-        + Add Historical Area
+        + Add Old Administrative Location
     </a>
-    <p>Explore registered historical land areas.</p>
+
     <form asp-controller="HistoricalAreas"
           asp-action="Index"
           method="get"
@@ -20,7 +28,7 @@
                    name="searchString"
                    value="@ViewData["CurrentFilter"]"
                    class="form-control"
-                   placeholder="Search old area name..." />
+                   placeholder="Search district, old municipality or ward..." />
 
             <button type="submit" class="btn btn-primary">
                 Search
@@ -31,43 +39,62 @@
             </a>
         </div>
     </form>
+
     <table class="table table-bordered table-striped">
+
         <thead>
             <tr>
-                <th>Old Area Name</th>
+                <th>District</th>
                 <th>Old Municipality</th>
+                <th>Old Ward Number</th>
                 <th>Description</th>
                 <th>Actions</th>
             </tr>
         </thead>
 
         <tbody>
-            @foreach (var area in Model)
+            @if (Model.Any())
+            {
+                @foreach (var area in Model)
+                {
+                    <tr>
+                        <td>@area.District</td>
+                        <td>@area.OldMunicipalityName</td>
+                        <td>@area.OldWardNumber</td>
+                        <td>@area.Description</td>
+
+                        <td>
+                            <a asp-action="Details"
+                               asp-route-id="@area.Id"
+                               class="btn btn-sm btn-primary">
+                                View
+                            </a>
+
+                            <a asp-action="Edit"
+                               asp-route-id="@area.Id"
+                               class="btn btn-sm btn-warning">
+                                Edit
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@area.Id"
+                               class="btn btn-sm btn-danger">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
             {
                 <tr>
-                    <td>@area.OldAreaName</td>
-                    <td>@area.OldMunicipalityName</td>
-                    <td>@area.Description</td>
-                    <td>
-                        <a asp-action="Details"
-                           asp-route-id="@area.Id"
-                           class="btn btn-sm btn-primary">
-                            View Details
-                        </a>
-
-                        <a asp-action="Edit"
-                           asp-route-id="@area.Id"
-                           class="btn btn-sm btn-warning">
-                            Edit
-                        </a>
-                        <a asp-action="Delete"
-                           asp-route-id="@area.Id"
-                           class="btn btn-sm btn-danger">
-                            Delete
-                        </a>
+                    <td colspan="5" class="text-center">
+                        No old administrative locations found.
                     </td>
                 </tr>
             }
         </tbody>
+
     </table>
+
 </div>

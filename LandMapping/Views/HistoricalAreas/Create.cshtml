@@ -1,22 +1,31 @@
-﻿@model LandMapping.Models.HistoricalArea
+﻿
+@model LandMapping.Models.HistoricalArea
 
 @{
-    ViewData["Title"] = "Add Historical Area";
+    ViewData["Title"] = "Add Old Administrative Location";
 }
 
 <div class="container mt-4">
-    <h2>Add Historical Area</h2>
+
+    <h2>Add Old Administrative Location</h2>
+
+    <p>
+        Enter the administrative details exactly as recorded
+        in the old land registration document.
+    </p>
 
     <form asp-action="Create" method="post">
 
         <div class="mb-3">
-            <label asp-for="OldAreaName" class="form-label">
-                Old Area Name
+            <label asp-for="District" class="form-label">
+                District
             </label>
 
-            <input asp-for="OldAreaName" class="form-control" />
+            <input asp-for="District"
+                   class="form-control"
+                   placeholder="Enter old district name" />
 
-            <span asp-validation-for="OldAreaName"
+            <span asp-validation-for="District"
                   class="text-danger"></span>
         </div>
 
@@ -27,21 +36,39 @@
             </label>
 
             <input asp-for="OldMunicipalityName"
-                   class="form-control" />
+                   class="form-control"
+                   placeholder="Enter old municipality name" />
+
+            <span asp-validation-for="OldMunicipalityName"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="OldWardNumber" class="form-label">
+                Old Ward Number
+            </label>
+
+            <input asp-for="OldWardNumber"
+                   class="form-control"
+                   placeholder="Enter old ward number" />
+
+            <span asp-validation-for="OldWardNumber"
+                  class="text-danger"></span>
         </div>
 
         <div class="mb-3">
             <label asp-for="Description" class="form-label">
-                Description
+                Description (Optional)
             </label>
 
             <textarea asp-for="Description"
                       class="form-control"
-                      rows="4"></textarea>
+                      rows="4"
+                      placeholder="Enter additional information if necessary"></textarea>
         </div>
 
         <button type="submit" class="btn btn-primary">
-            Save Historical Area
+            Save Old Administrative Location
         </button>
 
         <a asp-action="Index" class="btn btn-secondary">
@@ -49,4 +76,5 @@
         </a>
 
     </form>
+
 </div>

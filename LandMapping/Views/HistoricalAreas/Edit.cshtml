@@ -1,25 +1,31 @@
-﻿@model LandMapping.Models.HistoricalArea
+﻿
+@model LandMapping.Models.HistoricalArea
 
 @{
-    ViewData["Title"] = "Edit Historical Area";
+    ViewData["Title"] = "Edit Old Administrative Location";
 }
 
 <div class="container mt-4">
 
-    <h2>Edit Historical Area</h2>
+    <h2>Edit Old Administrative Location</h2>
+
+    <p>
+        Update the information recorded in the old land registration document.
+    </p>
 
     <form asp-action="Edit" method="post">
 
         <input type="hidden" asp-for="Id" />
 
         <div class="mb-3">
-            <label asp-for="OldAreaName" class="form-label">
-                Old Area Name
+            <label asp-for="District" class="form-label">
+                District
             </label>
 
-            <input asp-for="OldAreaName" class="form-control" />
+            <input asp-for="District"
+                   class="form-control" />
 
-            <span asp-validation-for="OldAreaName"
+            <span asp-validation-for="District"
                   class="text-danger"></span>
         </div>
 
@@ -31,11 +37,27 @@
 
             <input asp-for="OldMunicipalityName"
                    class="form-control" />
+
+            <span asp-validation-for="OldMunicipalityName"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="OldWardNumber"
+                   class="form-label">
+                Old Ward Number
+            </label>
+
+            <input asp-for="OldWardNumber"
+                   class="form-control" />
+
+            <span asp-validation-for="OldWardNumber"
+                  class="text-danger"></span>
         </div>
 
         <div class="mb-3">
             <label asp-for="Description" class="form-label">
-                Description
+                Description (Optional)
             </label>
 
             <textarea asp-for="Description"

@@ -15,7 +15,7 @@ namespace LandMapping.Controllers
             _context = context;
         }
 
-        // Display all historical areas
+        // Display all historical administrative locations
         public async Task<IActionResult> Index(string? searchString)
         {
             var historicalAreas = _context.HistoricalAreas
@@ -24,9 +24,9 @@ namespace LandMapping.Controllers
             if (!string.IsNullOrWhiteSpace(searchString))
             {
                 historicalAreas = historicalAreas.Where(a =>
-                    a.OldAreaName.Contains(searchString) ||
-                    (a.OldMunicipalityName != null &&
-                     a.OldMunicipalityName.Contains(searchString)));
+                    a.District.Contains(searchString) ||
+                    a.OldMunicipalityName.Contains(searchString) ||
+                    a.OldWardNumber.Contains(searchString));
             }
 
             ViewData["CurrentFilter"] = searchString;
@@ -59,17 +59,13 @@ namespace LandMapping.Controllers
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
-            {
                 return NotFound();
-            }
 
             var historicalArea = await _context.HistoricalAreas
                 .FirstOrDefaultAsync(a => a.Id == id);
 
             if (historicalArea == null)
-            {
                 return NotFound();
-            }
 
             return View(historicalArea);
         }
@@ -78,17 +74,13 @@ namespace LandMapping.Controllers
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
-            {
                 return NotFound();
-            }
 
             var historicalArea = await _context.HistoricalAreas
                 .FindAsync(id);
 
             if (historicalArea == null)
-            {
                 return NotFound();
-            }
 
             return View(historicalArea);
         }
@@ -99,13 +91,12 @@ namespace LandMapping.Controllers
             int id, HistoricalArea historicalArea)
         {
             if (id != historicalArea.Id)
-            {
                 return NotFound();
-            }
 
             if (ModelState.IsValid)
             {
                 _context.Update(historicalArea);
+
                 await _context.SaveChangesAsync();
 
                 return RedirectToAction(nameof(Index));
@@ -118,17 +109,13 @@ namespace LandMapping.Controllers
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
-            {
                 return NotFound();
-            }
 
             var historicalArea = await _context.HistoricalAreas
                 .FirstOrDefaultAsync(a => a.Id == id);
 
             if (historicalArea == null)
-            {
                 return NotFound();
-            }
 
             return View(historicalArea);
         }
@@ -148,6 +135,5 @@ namespace LandMapping.Controllers
 
             return RedirectToAction(nameof(Index));
         }
-
     }
 }

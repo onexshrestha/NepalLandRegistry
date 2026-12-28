@@ -1,19 +1,20 @@
 ﻿@model LandMapping.Models.HistoricalAreaMapping
 
 @{
-    ViewData["Title"] = "Create Area Mapping";
+    ViewData["Title"] = "Create Administrative Location Mapping";
 }
 
 <div class="container mt-4">
 
-    <h2>Create Historical Area Mapping</h2>
+    <h2>Create Administrative Location Mapping</h2>
 
     <p class="text-muted">
-        Connect an old historical area with its corresponding current area.
+        Connect an old municipality and ward with its corresponding
+        current municipality and ward.
     </p>
 
     <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-7">
 
             <form asp-action="Create" method="post">
 
@@ -21,35 +22,47 @@
                      class="text-danger mb-3"></div>
 
                 <div class="mb-3">
+
                     <label asp-for="HistoricalAreaId"
                            class="form-label">
-                        Historical Area
+                        Old Administrative Location
                     </label>
 
                     <select asp-for="HistoricalAreaId"
                             asp-items="ViewBag.HistoricalAreaId"
                             class="form-select">
-                        <option value="">-- Select Historical Area --</option>
+
+                        <option value="">
+                            -- Select Old Administrative Location --
+                        </option>
+
                     </select>
 
                     <span asp-validation-for="HistoricalAreaId"
                           class="text-danger"></span>
+
                 </div>
 
                 <div class="mb-3">
+
                     <label asp-for="CurrentAreaId"
                            class="form-label">
-                        Current Area
+                        Current Administrative Location
                     </label>
 
                     <select asp-for="CurrentAreaId"
                             asp-items="ViewBag.CurrentAreaId"
                             class="form-select">
-                        <option value="">-- Select Current Area --</option>
+
+                        <option value="">
+                            -- Select Current Administrative Location --
+                        </option>
+
                     </select>
 
                     <span asp-validation-for="CurrentAreaId"
                           class="text-danger"></span>
+
                 </div>
 
                 <button type="submit" class="btn btn-primary">

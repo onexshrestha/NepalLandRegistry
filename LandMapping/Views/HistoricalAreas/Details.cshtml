@@ -1,48 +1,64 @@
-﻿@model LandMapping.Models.HistoricalArea
+﻿
+@model LandMapping.Models.HistoricalArea
 
 @{
-    ViewData["Title"] = "Historical Area Details";
+    ViewData["Title"] = "Old Administrative Location Details";
 }
 
 <div class="container mt-4">
 
-    <h2>Historical Area Details</h2>
+    <h2>Old Administrative Location Details</h2>
 
     <div class="card mt-3">
         <div class="card-body">
 
-            <h4>@Model.OldAreaName</h4>
+            <h4>@Model.OldMunicipalityName - Ward @Model.OldWardNumber</h4>
 
             <hr />
 
             <dl class="row">
 
                 <dt class="col-sm-4">
-                    Historical Area Name
+                    District
                 </dt>
                 <dd class="col-sm-8">
-                    @Model.OldAreaName
+                    @Model.District
                 </dd>
 
                 <dt class="col-sm-4">
-                    Old Municipality
+                    Old Municipality Name
                 </dt>
                 <dd class="col-sm-8">
                     @Model.OldMunicipalityName
                 </dd>
 
                 <dt class="col-sm-4">
+                    Old Ward Number
+                </dt>
+                <dd class="col-sm-8">
+                    @Model.OldWardNumber
+                </dd>
+
+                <dt class="col-sm-4">
                     Description
                 </dt>
                 <dd class="col-sm-8">
-                    @Model.Description
+                    @(string.IsNullOrWhiteSpace(Model.Description)
+                        ? "No additional description"
+                        : Model.Description)
                 </dd>
 
             </dl>
 
+            <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-warning">
+                Edit
+            </a>
+
             <a asp-action="Index"
                class="btn btn-secondary">
-                Back to Historical Areas
+                Back to Old Administrative Locations
             </a>
 
         </div>

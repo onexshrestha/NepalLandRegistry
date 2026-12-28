@@ -1,0 +1,192 @@
+﻿
+@model LandMapping.Models.AreaBoundary
+
+@{
+    ViewData["Title"] = "Edit Old Administrative Boundary";
+}
+
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css" />
+
+<div class="container mt-4">
+
+    <h2>Edit Old Administrative Boundary</h2>
+
+    <div class="mb-3">
+        <label class="form-label">Old Administrative Location</label>
+
+        <input class="form-control"
+               value="@ViewBag.HistoricalAreaName"
+               readonly />
+    </div>
+
+    <p>
+        Select the existing boundary on the map to edit its shape.
+        You can move existing points, insert additional points,
+        or remove the existing boundary and draw a replacement.
+    </p>
+
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <input type="hidden" asp-for="HistoricalAreaId" />
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <div id="map"
+             style="height: 500px; width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <input asp-for="GeoJsonData" type="hidden" />
+
+        <span asp-validation-for="GeoJsonData"
+              class="text-danger"></span>
+
+        <div class="mt-3">
+
+            <button type="submit" class="btn btn-primary">
+                Update Boundary
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+
+    <script>
+
+        const map = L.map('map').setView([28.3949, 84.1240], 7);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        const drawnItems = new L.FeatureGroup();
+
+        map.addLayer(drawnItems);
+
+        const geoJsonInput = document.getElementById('GeoJsonData');
+
+        // Load the existing boundary
+        try {
+
+            const existingGeoJson = JSON.parse(geoJsonInput.value);
+
+            const existingLayer = L.geoJSON(existingGeoJson);
+
+            existingLayer.eachLayer(function (layer) {
+                drawnItems.addLayer(layer);
+            });
+
+            if (drawnItems.getLayers().length > 0) {
+                map.fitBounds(drawnItems.getBounds());
+            }
+
+        }
+        catch (error) {
+
+            console.error('Could not load saved boundary:', error);
+
+        }
+
+        // Drawing and editing controls
+        const drawControl = new L.Control.Draw({
+
+            draw: {
+                polygon: {
+                    allowIntersection: false,
+                    showArea: true
+                },
+
+                rectangle: true,
+                polyline: false,
+                circle: false,
+                circlemarker: false,
+                marker: false
+            },
+
+            edit: {
+                featureGroup: drawnItems,
+                edit: true,
+                remove: true
+            }
+
+        });
+
+        map.addControl(drawControl);
+
+        // Update hidden input using FeatureCollection format
+        function updateGeoJson() {
+
+            const geoJson = drawnItems.toGeoJSON();
+
+            if (geoJson.features.length > 0) {
+
+                geoJsonInput.value = JSON.stringify(geoJson);
+
+            } else {
+
+                geoJsonInput.value = '';
+
+            }
+        }
+
+        // Save a newly drawn replacement
+        map.on(L.Draw.Event.CREATED, function (event) {
+
+            drawnItems.clearLayers();
+
+            drawnItems.addLayer(event.layer);
+
+            updateGeoJson();
+
+        });
+
+        // Save changes made to existing shapes
+        map.on(L.Draw.Event.EDITED, function () {
+
+            updateGeoJson();
+
+        });
+
+        // Clear GeoJSON if the boundary is removed
+        map.on(L.Draw.Event.DELETED, function () {
+
+            updateGeoJson();
+
+        });
+
+        // Prevent submitting an empty boundary
+        document.querySelector('form').addEventListener('submit', function (event) {
+
+            updateGeoJson();
+
+            if (!geoJsonInput.value) {
+
+                event.preventDefault();
+
+                alert('Please draw or keep a boundary before updating.');
+
+            }
+
+        });
+
+    </script>
+
+}

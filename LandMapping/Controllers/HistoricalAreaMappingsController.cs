@@ -31,9 +31,7 @@ namespace LandMapping.Controllers
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
-            {
                 return NotFound();
-            }
 
             var mapping = await _context.HistoricalAreaMappings
                 .Include(m => m.HistoricalArea)
@@ -41,9 +39,7 @@ namespace LandMapping.Controllers
                 .FirstOrDefaultAsync(m => m.Id == id);
 
             if (mapping == null)
-            {
                 return NotFound();
-            }
 
             return View(mapping);
         }
@@ -66,6 +62,7 @@ namespace LandMapping.Controllers
         }
 
         // Display mapping creation form
+        [HttpGet]
         public IActionResult Create()
         {
             PopulateDropdowns();
@@ -101,6 +98,7 @@ namespace LandMapping.Controllers
             if (ModelState.IsValid)
             {
                 _context.HistoricalAreaMappings.Add(mapping);
+
                 await _context.SaveChangesAsync();
 
                 return RedirectToAction(nameof(Index));
@@ -114,9 +112,17 @@ namespace LandMapping.Controllers
         private void PopulateDropdowns(HistoricalAreaMapping? mapping = null)
         {
             ViewBag.HistoricalAreaId = new SelectList(
-                _context.HistoricalAreas.ToList(),
+                _context.HistoricalAreas
+                    .Select(h => new
+                    {
+                        h.Id,
+                        DisplayName = h.District + " - " +
+                                      h.OldMunicipalityName + " - Ward " +
+                                      h.OldWardNumber
+                    })
+                    .ToList(),
                 "Id",
-                "OldAreaName",
+                "DisplayName",
                 mapping?.HistoricalAreaId);
 
             ViewBag.CurrentAreaId = new SelectList(
@@ -124,7 +130,9 @@ namespace LandMapping.Controllers
                     .Select(c => new
                     {
                         c.Id,
-                        DisplayName = c.Municipality + " - Ward " + c.WardNumber
+                        DisplayName = c.District + " - " +
+                                      c.Municipality + " - Ward " +
+                                      c.WardNumber
                     })
                     .ToList(),
                 "Id",

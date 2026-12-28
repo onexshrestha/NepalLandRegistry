@@ -1,0 +1,75 @@
+﻿
+@model IEnumerable<LandMapping.Models.AreaBoundary>
+
+@{
+    ViewData["Title"] = "Old Administrative Location Boundaries";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Old Administrative Location Boundaries</h2>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Draw New Boundary
+        </a>
+    </div>
+
+    <p class="text-muted">
+        View and manage boundaries associated with old district,
+        municipality and ward records.
+    </p>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No administrative boundaries have been created yet.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Old District</th>
+                    <th>Old Municipality</th>
+                    <th>Old Ward Number</th>
+                    <th>Created At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var boundary in Model)
+                {
+                    <tr>
+
+                        <td>@boundary.HistoricalArea.District</td>
+
+                        <td>@boundary.HistoricalArea.OldMunicipalityName</td>
+
+                        <td>@boundary.HistoricalArea.OldWardNumber</td>
+
+                        <td>
+                            @boundary.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")
+                        </td>
+
+                        <td>
+                            <a asp-action="Edit"
+                               asp-route-id="@boundary.Id"
+                               class="btn btn-sm btn-warning">
+                                Edit Boundary
+                            </a>
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+    }
+
+</div>

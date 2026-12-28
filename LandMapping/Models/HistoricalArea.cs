@@ -1,5 +1,4 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace LandMapping.Models
 {
@@ -8,19 +7,22 @@ namespace LandMapping.Models
         public int Id { get; set; }
 
         [Required]
-        [StringLength(150)]
-        public string OldAreaName { get; set; } = string.Empty;
+        [StringLength(100)]
+        public string District { get; set; } = string.Empty;
 
-        [StringLength(150)]
-        public string? OldMunicipalityName { get; set; }
+        [Required]
+        [StringLength(100)]
+        public string OldMunicipalityName { get; set; } = string.Empty;
 
+        [Required]
+        [StringLength(50)]
+        public string OldWardNumber { get; set; } = string.Empty;
         [StringLength(1000)]
         public string? Description { get; set; }
 
-        // Navigation properties
         public AreaBoundary? AreaBoundary { get; set; }
 
-        public ICollection<HistoricalAreaMapping> AreaMappings { get; set; }
-            = new List<HistoricalAreaMapping>();
+        public ICollection<HistoricalAreaMapping> AreaMappings
+        { get; set; } = new List<HistoricalAreaMapping>();
     }
 }

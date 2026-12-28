@@ -1,4 +1,5 @@
 ﻿
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using System.ComponentModel.DataAnnotations;
 
 namespace LandMapping.Models
@@ -16,6 +17,7 @@ namespace LandMapping.Models
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         // Navigation property
+        [ValidateNever]
         public HistoricalArea HistoricalArea { get; set; } = null!;
     }
 }
