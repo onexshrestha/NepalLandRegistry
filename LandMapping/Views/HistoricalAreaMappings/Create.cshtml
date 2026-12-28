@@ -1,0 +1,74 @@
+﻿@model LandMapping.Models.HistoricalAreaMapping
+
+@{
+    ViewData["Title"] = "Create Area Mapping";
+}
+
+<div class="container mt-4">
+
+    <h2>Create Historical Area Mapping</h2>
+
+    <p class="text-muted">
+        Connect an old historical area with its corresponding current area.
+    </p>
+
+    <div class="row">
+        <div class="col-md-6">
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="HistoricalAreaId"
+                           class="form-label">
+                        Historical Area
+                    </label>
+
+                    <select asp-for="HistoricalAreaId"
+                            asp-items="ViewBag.HistoricalAreaId"
+                            class="form-select">
+                        <option value="">-- Select Historical Area --</option>
+                    </select>
+
+                    <span asp-validation-for="HistoricalAreaId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CurrentAreaId"
+                           class="form-label">
+                        Current Area
+                    </label>
+
+                    <select asp-for="CurrentAreaId"
+                            asp-items="ViewBag.CurrentAreaId"
+                            class="form-select">
+                        <option value="">-- Select Current Area --</option>
+                    </select>
+
+                    <span asp-validation-for="CurrentAreaId"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Mapping
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Back to List
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

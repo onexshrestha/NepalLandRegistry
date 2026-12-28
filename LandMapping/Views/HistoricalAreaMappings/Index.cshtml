@@ -1,0 +1,57 @@
+﻿@model IEnumerable<LandMapping.Models.HistoricalAreaMapping>
+
+@{
+    ViewData["Title"] = "Historical Area Mappings";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Historical to Current Area Mappings</h2>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Add New Mapping
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No area mappings have been created yet.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Historical Area</th>
+                    <th>Current Municipality</th>
+                    <th>District</th>
+                    <th>Ward Number</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.HistoricalArea.OldAreaName</td>
+                        <td>@item.CurrentArea.Municipality</td>
+                        <td>@item.CurrentArea.District</td>
+                        <td>@item.CurrentArea.WardNumber</td>
+                        <td>
+                            <a asp-action="Delete"
+                               asp-route-id="@item.Id"
+                               class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+</div>
