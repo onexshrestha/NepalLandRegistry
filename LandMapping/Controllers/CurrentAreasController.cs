@@ -3,9 +3,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using LandMapping.Data;
 using LandMapping.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace LandMapping.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class CurrentAreasController : Controller
     {
         private readonly ApplicationDbContext _context;

@@ -5,9 +5,10 @@ using LandMapping.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-
+using Microsoft.AspNetCore.Authorization;
 namespace LandMapping.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class AreaBoundariesController : Controller
     {
         private readonly ApplicationDbContext _context;

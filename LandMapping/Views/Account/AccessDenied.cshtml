@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="container mt-5 text-center">
+    <div class="card shadow-sm p-5 mx-auto" style="max-width: 600px;">
+
+        <h1 class="text-danger mb-3">Access Denied</h1>
+
+        <h4>You don't have permission to access this page.</h4>
+
+        <p class="text-muted mt-3">
+            This section is restricted to administrators.
+            Please contact your system administrator if you
+            believe you should have access.
+        </p>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="btn btn-primary mt-3">
+            Return to Homepage
+        </a>
+
+    </div>
+</div>

@@ -3,9 +3,10 @@ using LandMapping.Data;
 using LandMapping.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-
+using Microsoft.AspNetCore.Authorization;
 namespace LandMapping.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class HistoricalAreasController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -40,12 +41,26 @@ namespace LandMapping.Controllers
             return View();
         }
 
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(HistoricalArea historicalArea)
         {
             if (ModelState.IsValid)
             {
+                var duplicateExists = await _context.HistoricalAreas.AnyAsync(a =>
+                    a.District == historicalArea.District &&
+                    a.OldMunicipalityName == historicalArea.OldMunicipalityName &&
+                    a.OldWardNumber == historicalArea.OldWardNumber);
+
+                if (duplicateExists)
+                {
+                    ModelState.AddModelError(string.Empty,
+                        "This old administrative location already exists.");
+
+                    return View(historicalArea);
+                }
+
                 _context.HistoricalAreas.Add(historicalArea);
 
                 await _context.SaveChangesAsync();
@@ -95,6 +110,20 @@ namespace LandMapping.Controllers
 
             if (ModelState.IsValid)
             {
+                var duplicateExists = await _context.HistoricalAreas.AnyAsync(a =>
+                    a.Id != historicalArea.Id &&
+                    a.District == historicalArea.District &&
+                    a.OldMunicipalityName == historicalArea.OldMunicipalityName &&
+                    a.OldWardNumber == historicalArea.OldWardNumber);
+
+                if (duplicateExists)
+                {
+                    ModelState.AddModelError(string.Empty,
+                        "Another old administrative location with these details already exists.");
+
+                    return View(historicalArea);
+                }
+
                 _context.Update(historicalArea);
 
                 await _context.SaveChangesAsync();
