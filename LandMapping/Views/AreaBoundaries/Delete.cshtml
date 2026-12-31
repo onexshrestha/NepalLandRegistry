@@ -1,0 +1,65 @@
+﻿@model LandMapping.Models.AreaBoundary
+
+@{
+    ViewData["Title"] = "Delete Boundary";
+}
+
+<div class="container mt-4">
+
+    <h2>Delete Administrative Boundary</h2>
+
+    <div class="alert alert-warning mt-3">
+        Are you sure you want to delete this boundary?
+
+        This action will only delete the saved map boundary.
+        The historical administrative location and its mappings
+        will remain unchanged.
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+
+            <h5>Historical Administrative Location</h5>
+
+            <dl class="row">
+
+                <dt class="col-sm-4">District</dt>
+                <dd class="col-sm-8">
+                    @Model.HistoricalArea.District
+                </dd>
+
+                <dt class="col-sm-4">Old Municipality</dt>
+                <dd class="col-sm-8">
+                    @Model.HistoricalArea.OldMunicipalityName
+                </dd>
+
+                <dt class="col-sm-4">Old Ward Number</dt>
+                <dd class="col-sm-8">
+                    @Model.HistoricalArea.OldWardNumber
+                </dd>
+
+                <dt class="col-sm-4">Created At</dt>
+                <dd class="col-sm-8">
+                    @Model.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")
+                </dd>
+
+            </dl>
+
+        </div>
+    </div>
+
+    <form asp-action="Delete" method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <button type="submit" class="btn btn-danger">
+            Confirm Delete
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>

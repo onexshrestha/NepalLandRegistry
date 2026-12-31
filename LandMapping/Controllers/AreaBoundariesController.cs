@@ -149,7 +149,40 @@ namespace LandMapping.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+        // Display boundary deletion confirmation
+        [HttpGet]
+        public async Task<IActionResult> Delete(int? id)
+        {
+            if (id == null)
+                return NotFound();
 
+            var boundary = await _context.AreaBoundaries
+                .Include(b => b.HistoricalArea)
+                .FirstOrDefaultAsync(b => b.Id == id);
+
+            if (boundary == null)
+                return NotFound();
+
+            return View(boundary);
+        }
+
+        // Delete the selected boundary
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var boundary = await _context.AreaBoundaries
+                .FindAsync(id);
+
+            if (boundary == null)
+                return NotFound();
+
+            _context.AreaBoundaries.Remove(boundary);
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Index));
+        }
         // Format the old administrative location
         private string GetAdministrativeLocationName(HistoricalArea area)
         {

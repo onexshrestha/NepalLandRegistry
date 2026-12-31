@@ -34,23 +34,9 @@ using (var scope = app.Services.CreateScope())
     var roleManager = scope.ServiceProvider
         .GetRequiredService<RoleManager<IdentityRole>>();
 
-    var userManager = scope.ServiceProvider
-        .GetRequiredService<UserManager<IdentityUser>>();
-
     if (!await roleManager.RoleExistsAsync("Admin"))
     {
         await roleManager.CreateAsync(new IdentityRole("Admin"));
-    }
-
-    // Assign Admin role to the first registered user
-    var firstUser = userManager.Users
-        .OrderBy(user => user.Id)
-        .FirstOrDefault();
-
-    if (firstUser != null &&
-        !await userManager.IsInRoleAsync(firstUser, "Admin"))
-    {
-        await userManager.AddToRoleAsync(firstUser, "Admin");
     }
 }
 

@@ -86,9 +86,25 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
 
     <script>
+        
+       // Initialize map focused on Nepal
+const map = L.map('map', {
+    zoomControl: false,
+    scrollWheelZoom: false,
+    dragging: true,
+    touchZoom: true,
+    doubleClickZoom: true
+}).setView([28.3949, 84.1240], 7);
 
-        // Initialize map
-        const map = L.map('map').setView([28.3949, 84.1240], 7);
+// Add zoom buttons to the right side
+L.control.zoom({
+    position: 'topright'
+}).addTo(map);
+
+// Add map scale
+L.control.scale({
+    position: 'bottomright'
+}).addTo(map);
 
         // OpenStreetMap
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {

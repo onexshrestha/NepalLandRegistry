@@ -1,7 +1,7 @@
 ﻿using LandMapping.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-
+using Microsoft.EntityFrameworkCore;
 namespace LandMapping.Controllers
 {
     public class AccountController : Controller
@@ -40,7 +40,22 @@ namespace LandMapping.Controllers
 
             if (result.Succeeded)
             {
+                // Assign Admin role to the first registered user only
+                if (await _userManager.Users.CountAsync() == 1)
+                {
+                    var roleResult = await _userManager.AddToRoleAsync(user, "Admin");
+
+                    if (!roleResult.Succeeded)
+                    {
+                        foreach (var error in roleResult.Errors)
+                            ModelState.AddModelError(string.Empty, error.Description);
+
+                        return View(model);
+                    }
+                }
+
                 await _signInManager.SignInAsync(user, isPersistent: false);
+
                 return RedirectToAction("Index", "Home");
             }
 

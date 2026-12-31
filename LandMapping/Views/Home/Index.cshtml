@@ -1,10 +1,9 @@
-﻿@model IEnumerable<LandMapping.Models.HistoricalArea>
-
+﻿
+@model IEnumerable<LandMapping.Models.HistoricalArea>
 
 @{
     ViewData["Title"] = "Home";
 }
-
 
 <style>
     .home-container {
@@ -13,36 +12,76 @@
         padding: 20px;
     }
 
+    /* Welcome section */
     .welcome-section {
         text-align: center;
-        padding: 45px 20px;
-        background: #eef4fb;
-        border-radius: 12px;
+        padding: 55px 25px;
+        background: linear-gradient(135deg, #eaf2fb, #f5f8fc);
+        border: 1px solid #e0e9f4;
+        border-radius: 14px;
         margin-bottom: 30px;
     }
 
     .welcome-section h1 {
         color: #183b65;
+        font-size: 38px;
         font-weight: 700;
-        margin-bottom: 12px;
+        margin-bottom: 15px;
     }
 
     .welcome-section p {
-        color: #555;
-        font-size: 16px;
+        color: #596779;
+        font-size: 17px;
+        margin-bottom: 0;
     }
 
+    .welcome-label {
+        display: inline-block;
+        color: #24558a;
+        background: #dceafa;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    /* Search section */
     .search-section {
         background: white;
-        padding: 25px;
+        padding: 30px;
         border-radius: 12px;
-        box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-        margin-bottom: 30px;
+        border: 1px solid #e5eaf0;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        margin-bottom: 35px;
     }
 
     .search-section h3 {
         color: #183b65;
-        margin-bottom: 18px;
+        font-weight: 650;
+        margin-bottom: 8px;
+    }
+
+    .search-description {
+        color: #6c757d;
+        margin-bottom: 25px;
+    }
+
+    .search-section .form-label {
+        color: #34445a;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .search-section .form-control {
+        min-height: 45px;
+        border-radius: 7px;
+        border: 1px solid #d8e0e9;
+    }
+
+    .search-section .form-control:focus {
+        border-color: #568ac4;
+        box-shadow: 0 0 0 3px rgba(36, 85, 138, 0.12);
     }
 
     .search-button {
@@ -50,56 +89,101 @@
         color: white;
         border: none;
         padding: 10px 25px;
-        border-radius: 6px;
+        border-radius: 7px;
+        font-weight: 500;
     }
 
     .search-button:hover {
         background: #24558a;
+        color: white;
+    }
+
+    /* Search results */
+    .results-heading {
+        color: #183b65;
+        font-weight: 650;
+        margin-bottom: 8px;
+    }
+
+    .results-count {
+        color: #6c757d;
+        margin-bottom: 20px;
     }
 
     .result-card {
         background: white;
         border: 1px solid #e1e7ef;
-        border-radius: 10px;
-        padding: 22px;
-        margin-bottom: 20px;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 22px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.035);
+        transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .result-card:hover {
+        box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+        transform: translateY(-2px);
     }
 
     .result-card h4 {
         color: #183b65;
-        margin-bottom: 15px;
+        font-weight: 650;
+        margin-bottom: 18px;
     }
 
     .result-card p {
-        margin-bottom: 8px;
+        margin-bottom: 10px;
+        color: #465365;
+        line-height: 1.6;
     }
 
     .current-location {
         background: #f3f7fc;
-        padding: 15px;
-        border-radius: 7px;
-        margin-top: 15px;
+        border: 1px solid #e5edf7;
+        padding: 20px;
+        border-radius: 9px;
+        margin-top: 20px;
     }
 
-    #map {
-        height: 400px;
-        border-radius: 10px;
-        margin-top: 15px;
-    }
-
-    .section-title {
+    .current-location h5 {
         color: #183b65;
-        margin-bottom: 18px;
+        font-weight: 650;
+        margin-bottom: 15px;
     }
 
+    .current-location hr {
+        border-color: #cbd7e5;
+        margin: 15px 0;
+    }
+
+    .map-button {
+        background: #24558a;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 7px;
+    }
+
+    .map-button:hover {
+        background: #183b65;
+    }
+
+    /* No results */
     .no-results {
         text-align: center;
-        padding: 30px;
-        color: #666;
-        background: #f8f9fa;
-        border-radius: 10px;
+        padding: 40px 20px;
+        color: #667085;
+        background: #f8f9fb;
+        border: 1px dashed #ccd5df;
+        border-radius: 12px;
     }
 
+    .no-results h5 {
+        color: #183b65;
+        font-weight: 650;
+        margin-bottom: 10px;
+    }
+
+    /* Responsive layout */
     @@media (max-width: 768px) {
         .home-container {
             margin: 15px auto;
@@ -107,11 +191,29 @@
         }
 
         .welcome-section {
-            padding: 30px 15px;
+            padding: 35px 18px;
         }
 
-        .search-button {
+        .welcome-section h1 {
+            font-size: 28px;
+        }
+
+        .welcome-section p {
+            font-size: 15px;
+        }
+
+        .search-section {
+            padding: 20px;
+        }
+
+        .search-button,
+        .clear-button {
             width: 100%;
+            margin-bottom: 8px;
+        }
+
+        .result-card {
+            padding: 18px;
         }
     }
 </style>
@@ -120,18 +222,32 @@
 
     <!-- Welcome Section -->
     <div class="welcome-section">
+
+        <span class="welcome-label">
+            NEPAL LAND RECORD MAPPING SYSTEM
+        </span>
+
         <h1>Welcome to LandMapping</h1>
+
         <p>
             Find historical land locations and discover their
             corresponding current administrative areas easily.
         </p>
+
     </div>
 
     <!-- Search Section -->
     <div class="search-section">
-        <h3>Search Land Records</h3>
 
-        
+        <h3>
+            <i class="bi bi-search"></i>
+            Search Land Records
+        </h3>
+
+        <p class="search-description">
+            Enter the old administrative details to find the corresponding land records.
+        </p>
+
         <form asp-controller="Home" asp-action="Index" method="get" class="search-form">
 
             <div class="row g-3">
@@ -140,6 +256,7 @@
                     <label for="district" class="form-label">
                         District
                     </label>
+
                     <input type="text"
                            id="district"
                            name="district"
@@ -152,6 +269,7 @@
                     <label for="oldMunicipalityName" class="form-label">
                         Old Municipality Name
                     </label>
+
                     <input type="text"
                            id="oldMunicipalityName"
                            name="oldMunicipalityName"
@@ -164,6 +282,7 @@
                     <label for="oldWardNumber" class="form-label">
                         Old Ward Number
                     </label>
+
                     <input type="text"
                            id="oldWardNumber"
                            name="oldWardNumber"
@@ -174,94 +293,143 @@
 
             </div>
 
-            <div class="mt-3">
-                <button type="submit" class="btn btn-primary">
-                    <i class="bi bi-search"></i> Search
+            <div class="mt-4 d-flex gap-2 flex-wrap">
+
+                <button type="submit" class="btn search-button">
+                    <i class="bi bi-search"></i>
+                    Search Records
                 </button>
 
                 <a asp-controller="Home"
                    asp-action="Index"
-                   class="btn btn-outline-secondary">
+                   class="btn btn-outline-secondary clear-button">
+                    <i class="bi bi-arrow-counterclockwise"></i>
                     Clear
                 </a>
+
             </div>
 
         </form>
 
     </div>
 
-   
     <!-- Search Results -->
-    <h3 class="section-title">Search Results</h3>
+    <div class="results-section">
 
-    <p class="text-muted">
-        @Model.Count() matching land record(s) found.
-    </p>
+        <h3 class="results-heading">
+            <i class="bi bi-list-ul"></i>
+            Search Results
+        </h3>
 
-    @if (Model != null && Model.Any())
-    {
-        foreach (var item in Model)
+        <p class="results-count">
+            @(Model?.Count() ?? 0) matching land record(s) found.
+        </p>
+
+        @if (Model != null && Model.Any())
         {
-            <div class="result-card">
+            foreach (var item in Model)
+            {
+                <div class="result-card">
 
-                <h4>Old Administrative Location</h4>
+                    <h4>
+                        <i class="bi bi-geo-alt"></i>
+                        Old Administrative Location
+                    </h4>
 
-                <p><strong>District:</strong> @item.District</p>
-                <p><strong>Old Municipality:</strong> @item.OldMunicipalityName</p>
-                <p><strong>Old Ward Number:</strong> @item.OldWardNumber</p>
+                    <p>
+                        <strong>District:</strong>
+                        @item.District
+                    </p>
 
-                @if (!string.IsNullOrEmpty(item.Description))
-                {
-                    <p><strong>Description:</strong> @item.Description</p>
-                }
+                    <p>
+                        <strong>Old Municipality:</strong>
+                        @item.OldMunicipalityName
+                    </p>
 
-                <div class="current-location">
-                    <h5>Current Administrative Location</h5>
+                    <p>
+                        <strong>Old Ward Number:</strong>
+                        @item.OldWardNumber
+                    </p>
 
-                    @if (item.AreaMappings != null && item.AreaMappings.Any())
+                    @if (!string.IsNullOrEmpty(item.Description))
                     {
-                        foreach (var mapping in item.AreaMappings)
+                        <p>
+                            <strong>Description:</strong>
+                            @item.Description
+                        </p>
+                    }
+
+                    <div class="current-location">
+
+                        <h5>
+                            <i class="bi bi-arrow-right-circle"></i>
+                            Current Administrative Location
+                        </h5>
+
+                        @if (item.AreaMappings != null && item.AreaMappings.Any())
                         {
-                            <p>
-                                <strong>Province:</strong>
-                                @mapping.CurrentArea.Province
-                            </p>
-                            <p>
-                                <strong>District:</strong>
-                                @mapping.CurrentArea.District
-                            </p>
-                            <p>
-                                <strong>Municipality:</strong>
-                                @mapping.CurrentArea.Municipality
-                            </p>
-                            <p>
-                                <strong>Ward Number:</strong>
-                                @mapping.CurrentArea.WardNumber
-                            </p>
-                            <hr />
-                        }
-                    }
-                    else
-                    {
-                        <p>No current administrative mapping available.</p>
-                    }
-                </div>
+                            foreach (var mapping in item.AreaMappings)
+                            {
+                                <p>
+                                    <strong>Province:</strong>
+                                    @mapping.CurrentArea.Province
+                                </p>
 
-                <a asp-controller="Home"
-                   asp-action="Map"
-                   asp-route-id="@item.Id"
-                   class="btn btn-primary mt-3">
-                    <i class="bi bi-map"></i> View on Map
-                </a>
+                                <p>
+                                    <strong>District:</strong>
+                                    @mapping.CurrentArea.District
+                                </p>
+
+                                <p>
+                                    <strong>Municipality:</strong>
+                                    @mapping.CurrentArea.Municipality
+                                </p>
+
+                                <p>
+                                    <strong>Ward Number:</strong>
+                                    @mapping.CurrentArea.WardNumber
+                                </p>
+
+                                <hr />
+                            }
+                        }
+                        else
+                        {
+                            <p class="text-muted mb-0">
+                                No current administrative mapping available.
+                            </p>
+                        }
+
+                    </div>
+
+                    <a asp-controller="Home"
+                       asp-action="Map"
+                       asp-route-id="@item.Id"
+                       class="btn btn-primary map-button mt-3">
+
+                        <i class="bi bi-map"></i>
+                        View on Map
+
+                    </a>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="no-results">
+
+                <i class="bi bi-search fs-2"></i>
+
+                <h5 class="mt-3">No records found</h5>
+
+                <p class="mb-0">
+                    Try searching with another district, municipality or ward number.
+                </p>
 
             </div>
         }
-    }
-    else
-    {
-        <div class="no-results">
-            <h5>No records found</h5>
-            <p>Try searching with another district, municipality or ward number.</p>
-        </div>
-    }
+
+    </div>
+
 </div>

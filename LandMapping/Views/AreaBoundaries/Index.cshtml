@@ -1,5 +1,4 @@
-﻿
-@model IEnumerable<LandMapping.Models.AreaBoundary>
+﻿ @model IEnumerable<LandMapping.Models.AreaBoundary>
 
 @{
     ViewData["Title"] = "Old Administrative Location Boundaries";
@@ -61,6 +60,12 @@
                                asp-route-id="@boundary.Id"
                                class="btn btn-sm btn-warning">
                                 Edit Boundary
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@boundary.Id"
+                               class="btn btn-sm btn-danger">
+                                Delete Boundary
                             </a>
                         </td>
 
