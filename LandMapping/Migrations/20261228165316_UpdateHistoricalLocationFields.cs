@@ -71,6 +71,7 @@ namespace LandMapping.Migrations
                 maxLength: 150,
                 nullable: false,
                 defaultValue: "");
+            // Note: The default value for OldAreaName is set to an empty string to avoid issues with existing records during the migration.
         }
     }
 }
