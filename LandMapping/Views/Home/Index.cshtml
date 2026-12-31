@@ -1,8 +1,266 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model IEnumerable<LandMapping.Models.HistoricalArea>
+
+
+@{
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+
+<style>
+    .home-container {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .welcome-section {
+        text-align: center;
+        padding: 45px 20px;
+        background: #eef4fb;
+        border-radius: 12px;
+        margin-bottom: 30px;
+    }
+
+    .welcome-section h1 {
+        color: #183b65;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .welcome-section p {
+        color: #555;
+        font-size: 16px;
+    }
+
+    .search-section {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        margin-bottom: 30px;
+    }
+
+    .search-section h3 {
+        color: #183b65;
+        margin-bottom: 18px;
+    }
+
+    .search-button {
+        background: #183b65;
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 6px;
+    }
+
+    .search-button:hover {
+        background: #24558a;
+    }
+
+    .result-card {
+        background: white;
+        border: 1px solid #e1e7ef;
+        border-radius: 10px;
+        padding: 22px;
+        margin-bottom: 20px;
+    }
+
+    .result-card h4 {
+        color: #183b65;
+        margin-bottom: 15px;
+    }
+
+    .result-card p {
+        margin-bottom: 8px;
+    }
+
+    .current-location {
+        background: #f3f7fc;
+        padding: 15px;
+        border-radius: 7px;
+        margin-top: 15px;
+    }
+
+    #map {
+        height: 400px;
+        border-radius: 10px;
+        margin-top: 15px;
+    }
+
+    .section-title {
+        color: #183b65;
+        margin-bottom: 18px;
+    }
+
+    .no-results {
+        text-align: center;
+        padding: 30px;
+        color: #666;
+        background: #f8f9fa;
+        border-radius: 10px;
+    }
+
+    @@media (max-width: 768px) {
+        .home-container {
+            margin: 15px auto;
+            padding: 12px;
+        }
+
+        .welcome-section {
+            padding: 30px 15px;
+        }
+
+        .search-button {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="home-container">
+
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+        <h1>Welcome to LandMapping</h1>
+        <p>
+            Find historical land locations and discover their
+            corresponding current administrative areas easily.
+        </p>
+    </div>
+
+    <!-- Search Section -->
+    <div class="search-section">
+        <h3>Search Land Records</h3>
+
+        
+        <form asp-controller="Home" asp-action="Index" method="get" class="search-form">
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <label for="district" class="form-label">
+                        District
+                    </label>
+                    <input type="text"
+                           id="district"
+                           name="district"
+                           value="@ViewBag.District"
+                           class="form-control"
+                           placeholder="Enter old district name" />
+                </div>
+
+                <div class="col-md-4">
+                    <label for="oldMunicipalityName" class="form-label">
+                        Old Municipality Name
+                    </label>
+                    <input type="text"
+                           id="oldMunicipalityName"
+                           name="oldMunicipalityName"
+                           value="@ViewBag.OldMunicipalityName"
+                           class="form-control"
+                           placeholder="Enter old municipality name" />
+                </div>
+
+                <div class="col-md-4">
+                    <label for="oldWardNumber" class="form-label">
+                        Old Ward Number
+                    </label>
+                    <input type="text"
+                           id="oldWardNumber"
+                           name="oldWardNumber"
+                           value="@ViewBag.OldWardNumber"
+                           class="form-control"
+                           placeholder="Enter old ward number" />
+                </div>
+
+            </div>
+
+            <div class="mt-3">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-search"></i> Search
+                </button>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Clear
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+   
+    <!-- Search Results -->
+    <h3 class="section-title">Search Results</h3>
+
+    <p class="text-muted">
+        @Model.Count() matching land record(s) found.
+    </p>
+
+    @if (Model != null && Model.Any())
+    {
+        foreach (var item in Model)
+        {
+            <div class="result-card">
+
+                <h4>Old Administrative Location</h4>
+
+                <p><strong>District:</strong> @item.District</p>
+                <p><strong>Old Municipality:</strong> @item.OldMunicipalityName</p>
+                <p><strong>Old Ward Number:</strong> @item.OldWardNumber</p>
+
+                @if (!string.IsNullOrEmpty(item.Description))
+                {
+                    <p><strong>Description:</strong> @item.Description</p>
+                }
+
+                <div class="current-location">
+                    <h5>Current Administrative Location</h5>
+
+                    @if (item.AreaMappings != null && item.AreaMappings.Any())
+                    {
+                        foreach (var mapping in item.AreaMappings)
+                        {
+                            <p>
+                                <strong>Province:</strong>
+                                @mapping.CurrentArea.Province
+                            </p>
+                            <p>
+                                <strong>District:</strong>
+                                @mapping.CurrentArea.District
+                            </p>
+                            <p>
+                                <strong>Municipality:</strong>
+                                @mapping.CurrentArea.Municipality
+                            </p>
+                            <p>
+                                <strong>Ward Number:</strong>
+                                @mapping.CurrentArea.WardNumber
+                            </p>
+                            <hr />
+                        }
+                    }
+                    else
+                    {
+                        <p>No current administrative mapping available.</p>
+                    }
+                </div>
+
+                <a asp-controller="Home"
+                   asp-action="Map"
+                   asp-route-id="@item.Id"
+                   class="btn btn-primary mt-3">
+                    <i class="bi bi-map"></i> View on Map
+                </a>
+
+            </div>
+        }
+    }
+    else
+    {
+        <div class="no-results">
+            <h5>No records found</h5>
+            <p>Try searching with another district, municipality or ward number.</p>
+        </div>
+    }

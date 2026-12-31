@@ -1,0 +1,88 @@
+﻿
+
+@model LandMapping.Models.HistoricalArea
+
+@{
+    ViewData["Title"] = "Historical Location Map";
+}
+
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<div class="container mt-4">
+
+    <div class="mb-4">
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Search
+        </a>
+    </div>
+
+    <h2>Historical Location Map</h2>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5>Old Administrative Location</h5>
+
+            <p><strong>District:</strong> @Model.District</p>
+            <p><strong>Old Municipality:</strong> @Model.OldMunicipalityName</p>
+            <p><strong>Old Ward Number:</strong> @Model.OldWardNumber</p>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Description))
+            {
+                <p><strong>Description:</strong> @Model.Description</p>
+            }
+        </div>
+    </div>
+
+    <h4>Corresponding Current Locations</h4>
+
+    @if (Model.AreaMappings != null && Model.AreaMappings.Any())
+    {
+        <ul class="list-group mb-4">
+            @foreach (var mapping in Model.AreaMappings)
+            {
+                <li class="list-group-item">
+                    <strong>@mapping.CurrentArea.Municipality</strong>,
+                    Ward @mapping.CurrentArea.WardNumber,
+                    @mapping.CurrentArea.District,
+                    @mapping.CurrentArea.Province
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p class="text-muted">No current location mapping available.</p>
+    }
+
+    <h4>Historical Boundary</h4>
+
+    <div id="map"
+         style="height: 500px; width: 100%; border-radius: 10px;">
+    </div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    var map = L.map('map').setView([28.3949, 84.1240], 7);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    var boundaryData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AreaBoundary.GeoJsonData));
+
+    var boundary = L.geoJSON(JSON.parse(boundaryData), {
+        style: {
+            color: '#0d6efd',
+            weight: 3,
+            fillColor: '#0d6efd',
+            fillOpacity: 0.25
+        }
+    }).addTo(map);
+
+    map.fitBounds(boundary.getBounds());
+</script>
+
